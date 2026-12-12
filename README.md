@@ -1,5 +1,7 @@
 # Model Overseer
 
+This project is open-source under the [MIT License](LICENSE).
+
 Give one goal to two models: one builds, the other reviews. Make Claude the supervisor and OpenAI the builder, or swap them. No hosted server is required for the CLI. This is a small-project prototype, not a fully autonomous coding agent.
 
 1. The supervisor turns your goal into up to four reviewable milestones and suggests dependencies.
@@ -68,6 +70,8 @@ python3 -m unittest discover -s tests -v
 The tests simulate both model providers at the transport boundary; they do not call paid APIs. They cover the CLI in both directions, revision, questions, multiple milestones, and blocked exports.
 
 ## راهنمای سریع فارسی
+
+این پروژه متن‌بازه و کدش با مجوز MIT منتشر شده.
 
 یه هدف مشخص بده. به‌صورت پیش‌فرض OpenAI می‌سازه و Claude هر مرحله رو بازبینی می‌کنه. برای برعکس‌کردن نقش‌ها، `--builder claude` رو بزن. برای استفاده، کلید API و شناسهٔ مدل هر دو سرویس لازمه. برنامه توی ترمینال پیشرفت کار رو نشون می‌ده و فقط بعد از تأیید آخر، فایل‌ها رو توی یک پوشهٔ جدید می‌ذاره. نصب ابزار و اجرای کد تولیدشده خودکار نیست؛ قبل از اجرا خودت خروجی رو مرور و تست کن.
 
