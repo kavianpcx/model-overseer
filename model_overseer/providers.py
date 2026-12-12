@@ -24,7 +24,15 @@ def post(url, headers, body):
             raise ProviderError("Provider response exceeded size limit")
         return json.loads(payload)
     except urllib.error.HTTPError as exc:
-        raise ProviderError(f"Provider returned HTTP {exc.code}") from None
+        exc.close()
+        hint = {
+            400: "check model ID, compatibility, and request size",
+            401: "check the API key",
+            403: "check model access and project permissions",
+            404: "check the model ID and availability",
+            429: "check usage limits, API billing, and rate limits",
+        }.get(exc.code, "check the provider status and try again later")
+        raise ProviderError(f"{req.host} returned HTTP {exc.code}: {hint}") from None
     except (OSError, ValueError):
         raise ProviderError("Provider network failure or invalid JSON") from None
 
